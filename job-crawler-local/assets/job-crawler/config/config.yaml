@@ -1,0 +1,42 @@
+# 配置文件
+# 复制为 config.local.yaml 并填写真实值
+
+# AI API 配置（用于 AI 清洗）
+ai:
+  provider: "alibaba"        # alibaba / dashscope / bailian / qwen / glm / deepseek / openai
+  api_key: ""                # 必填：从 .env 或环境变量读取，推荐 DASHSCOPE_API_KEY
+  base_url: ""               # 可选；百炼 OpenAI 兼容地址可用 AI_BASE_URL 覆盖
+  model: "qwen-plus"         # qwen-plus / qwen-turbo / glm-5.2 / deepseek-chat / gpt-4o-mini
+  max_tokens: 2000
+  temperature: 0.1
+
+# 爬虫通用设置
+crawler:
+  default_interval_minutes: 60   # 默认抓取间隔
+  request_delay_seconds: 3       # 请求间隔（防反爬）
+  max_retries: 3
+  timeout_seconds: 30
+  user_agent_rotation: true      # 随机 UA
+  proxy: ""                      # 代理（可选）
+
+# 各平台配置
+platforms:
+  example_platform:              # 示例平台
+    enabled: false
+    base_url: "https://example.com/jobs"
+    pages: 5                     # 抓取页数
+    interval_minutes: 120
+
+# 数据输出
+output:
+  format: "both"                 # json / csv / both
+  output_dir: "data/processed"
+  compress: false                # 是否压缩归档
+  max_history_days: 30           # 保留历史天数
+
+# 日志
+logging:
+  level: "INFO"                  # DEBUG / INFO / WARNING / ERROR
+  file: "data/logs/crawler.log"
+  rotation: "10 MB"              # 日志轮转大小
+  retention: "7 days"            # 保留天数

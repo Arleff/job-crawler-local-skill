@@ -1,0 +1,29 @@
+# Copy to config/config.local.yaml on the server and fill real values there.
+# Prefer environment variables for secrets such as DASHSCOPE_API_KEY.
+
+ai:
+  provider: "alibaba"
+  model: "qwen-plus"
+  base_url: "https://llm-n1mri68rn5yvfcj9.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+  api_key: ""
+
+crawler:
+  default_interval_minutes: 60
+  request_delay_seconds: 3
+
+output:
+  format: "both"
+  output_dir: "data/processed"
+
+integration:
+  dingtalk:
+    enabled: false
+    workspace_id: ""
+    parent_node_id: ""
+    operator_id: ""
+
+# Hermes no-agent runtime variables:
+# JOB_CRAWLER_AI_CLEAN=false
+# JOB_CRAWLER_OUTPUT_FORMAT=both
+# DINGTALK_OPERATOR_ID=钉钉用户 unionId
+# DINGTALK_DOC_TITLE=招聘岗位数据

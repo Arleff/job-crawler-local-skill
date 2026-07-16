@@ -1,0 +1,4 @@
+interface:
+  display_name: Local Job Crawler
+  short_description: Crawl recruitment sites on this computer
+  default_prompt: Crawl a recruitment website locally and export structured job data.
